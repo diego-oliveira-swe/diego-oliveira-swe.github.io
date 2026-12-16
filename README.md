@@ -2,6 +2,6 @@
 
 Personal portfolio: distributed systems, .NET/C#, Kafka, Kubernetes/GCP, and AI-assisted engineering.
 
-Live site: https://USERNAME.github.io/ (replace USERNAME after publishing)
+Live site: https://diego-oliveira-swe.github.io
 
 Connect on [LinkedIn](https://www.linkedin.com/in/diego-oliveira-swe).
