@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Diego Oliveira — Senior Backend Engineer specialising in C#/.NET distributed systems, Kafka, Kubernetes and AI-assisted engineering." />
+<link rel="icon" href="data:," />
+<script>document.documentElement.classList.add("js");</script>
+<title>Diego Oliveira — Senior Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#060a13;
+    --bg-2:#0a101d;
+    --panel:rgba(16,24,40,.72);
+    --panel-solid:#0d1524;
+    --line:rgba(148,184,255,.16);
+    --line-strong:rgba(148,184,255,.32);
+    --ink:#eaf1fb;
+    --muted:#a7b8cf;
+    --faint:#7e92ad;
+    --cyan:#2dd4ee;
+    --blue:#5b8cff;
+    --violet:#a78bfa;
+    --lime:#a3e635;
+    --amber:#fbbf24;
+    --grad:linear-gradient(92deg,var(--cyan),var(--blue) 52%,var(--violet));
+    --radius:20px;
+    --max:1160px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.65;
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:rgba(45,212,238,.35)}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+  /* ---------- animated backdrop ---------- */
+  #net{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.55;pointer-events:none}
+  .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .aurora::before,.aurora::after{
+    content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;
+  }
+  .aurora::before{
+    width:56vw;height:56vw;min-width:420px;min-height:420px;
+    top:-22vw;right:-14vw;
+    background:radial-gradient(circle at 35% 35%,rgba(91,140,255,.55),rgba(167,139,250,.22) 55%,transparent 72%);
+    animation:drift 26s ease-in-out infinite alternate;
+  }
+  .aurora::after{
+    width:44vw;height:44vw;min-width:340px;min-height:340px;
+    bottom:-20vw;left:-12vw;
+    background:radial-gradient(circle at 40% 40%,rgba(45,212,238,.4),rgba(45,212,238,.08) 58%,transparent 72%);
+    animation:drift 32s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes drift{
+    from{transform:translate(0,0) scale(1)}
+    to{transform:translate(-6vw,5vh) scale(1.14)}
+  }
+  .grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");}
+  main,header.site,footer.site{position:relative;z-index:1}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ---------- nav ---------- */
+  header.site{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(6,10,19,.72);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:28px;min-height:64px}
+  .brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+  .brand .dot{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav nav{display:flex;gap:4px;margin-left:auto}
+  .nav nav a{
+    text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:500;
+    padding:10px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;
+    transition:color .2s,background .2s;
+  }
+  .nav nav a:hover{color:var(--ink);background:rgba(148,184,255,.09)}
+  .nav .cta{
+    margin-left:10px;text-decoration:none;font-weight:600;font-size:.92rem;color:#04121c;
+    background:var(--grad);padding:10px 18px;border-radius:999px;min-height:42px;
+    display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+    transition:transform .2s,box-shadow .2s;
+  }
+  .nav .cta:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(91,140,255,.45)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:84px 0 56px;position:relative}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(560px circle at var(--mx,70%) var(--my,20%),rgba(91,140,255,.14),transparent 65%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative}
+  .status{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--muted);
+    border:1px solid var(--line-strong);border-radius:999px;padding:7px 14px;
+    background:rgba(13,21,36,.6);
+  }
+  .status .pulse{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(163,230,53,.6);animation:pulse 2.2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(163,230,53,0)}100%{box-shadow:0 0 0 0 rgba(163,230,53,0)}}
+  h1{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+    font-size:clamp(2.6rem,6.2vw,4.4rem);line-height:1.04;letter-spacing:-.015em;
+    margin:26px 0 10px;
+  }
+  h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{font-family:"JetBrains Mono",monospace;font-size:clamp(.95rem,2vw,1.1rem);color:var(--cyan);margin:0 0 22px}
+  .role .sep{color:var(--faint)}
+  .lede{font-size:clamp(1.05rem,2.2vw,1.25rem);color:var(--muted);max-width:34em;margin:0 0 34px}
+  .lede strong{color:var(--ink);font-weight:600}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{
+    text-decoration:none;font-weight:600;font-size:.98rem;border-radius:999px;
+    padding:13px 26px;min-height:48px;display:inline-flex;align-items:center;gap:9px;
+    transition:transform .2s,box-shadow .2s,border-color .2s,background .2s;
+  }
+  .btn.primary{background:var(--grad);color:#04121c}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(91,140,255,.45)}
+  .btn.ghost{border:1px solid var(--line-strong);color:var(--ink);background:rgba(13,21,36,.5)}
+  .btn.ghost:hover{transform:translateY(-2px);border-color:var(--cyan)}
+  .hero-meta{margin-top:30px;color:var(--faint);font-size:.92rem;display:flex;flex-wrap:wrap;gap:8px 22px}
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .hero-meta svg{flex:none}
+
+  /* live-system panel */
+  .panel{
+    background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--radius);
+    padding:22px 22px 18px;backdrop-filter:blur(10px);
+    box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);
+    transform:perspective(900px) rotateY(-4deg) rotateX(2deg);
+    transition:transform .5s ease;
+  }
+  .panel:hover{transform:perspective(900px) rotateY(0) rotateX(0)}
+  .panel-head{display:flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--faint);margin-bottom:16px}
+  .panel-head .lights{display:flex;gap:6px;margin-right:6px}
+  .panel-head .lights i{width:10px;height:10px;border-radius:50%;display:block}
+  .panel-head .lights i:nth-child(1){background:#f87171}
+  .panel-head .lights i:nth-child(2){background:var(--amber)}
+  .panel-head .lights i:nth-child(3){background:var(--lime)}
+  .panel-head .svc{color:var(--muted)}
+  .panel-head .live{margin-left:auto;color:var(--lime);display:inline-flex;gap:6px;align-items:center}
+  .panel-head .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);animation:pulse 2.2s infinite}
+  .panel-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .panel-big .num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:2.7rem;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .panel-big .unit{font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:.85rem}
+  .spark{width:100%;height:74px;margin:14px 0 6px;display:block}
+  .spark .area{fill:url(#sparkFill);opacity:0;transition:opacity 1.2s ease .7s}
+  .spark .line{fill:none;stroke:var(--cyan);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:640;stroke-dashoffset:640}
+  .inview .spark .line{animation:draw 1.8s ease forwards .25s}
+  .inview .spark .area{opacity:1}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .panel-rows{border-top:1px solid var(--line);margin-top:10px}
+  .panel-rows div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed rgba(148,184,255,.1);font-size:.9rem}
+  .panel-rows div:last-child{border-bottom:0}
+  .panel-rows dt{color:var(--faint);font-family:"JetBrains Mono",monospace;font-size:.8rem}
+  .panel-rows dd{margin:0;font-weight:600;text-align:right}
+  .panel-rows dd .good{color:var(--lime)}
+
+  /* ---------- ticker ---------- */
+  .ticker{border-block:1px solid var(--line);background:rgba(10,16,29,.55);overflow:hidden;padding:14px 0;margin-top:26px}
+  .ticker-track{display:flex;gap:0;width:max-content;animation:tick 34s linear infinite}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker span{
+    font-family:"JetBrains Mono",monospace;font-size:.88rem;color:var(--muted);
+    padding:0 20px;white-space:nowrap;display:inline-flex;align-items:center;gap:40px;
+  }
+  .ticker span::after{content:"◆";color:var(--blue);font-size:.55rem}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{padding:88px 0 8px}
+  .sec-head{max-width:44em;margin-bottom:44px}
+  .sec-tag{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--cyan);letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+  h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.12;letter-spacing:-.01em;margin:0 0 14px}
+  .sec-head p{color:var(--muted);margin:0;font-size:1.05rem}
+
+  /* metrics */
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .metric{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 24px;position:relative;overflow:hidden;
+    transition:transform .3s,border-color .3s;
+  }
+  .metric::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--grad);opacity:0;transition:opacity .3s}
+  .metric:hover{transform:translateY(-5px);border-color:var(--line-strong)}
+  .metric:hover::before{opacity:1}
+  .metric .value{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(2.1rem,4vw,2.9rem);line-height:1.05}
+  .metric .value .suffix{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .metric .label{color:var(--muted);font-size:.95rem;margin-top:8px;line-height:1.5}
+
+  /* case studies */
+  .cases{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .case{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 30px 26px;display:flex;flex-direction:column;
+    transition:transform .3s,border-color .3s,box-shadow .3s;
+  }
+  .case:hover{transform:translateY(-5px);border-color:var(--line-strong);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+  .case .where{font-family:"JetBrains Mono",monospace;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin:0 0 10px}
+  .case h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.42rem;font-weight:700;line-height:1.25;margin:0 0 12px}
+  .case p{color:var(--muted);margin:0 0 16px;font-size:.99rem}
+  .case p strong{color:var(--ink)}
+  .case .result{margin-top:auto;padding-top:16px;border-top:1px dashed rgba(148,184,255,.18);font-size:.95rem;color:var(--muted)}
+  .case .result b{color:var(--lime);font-weight:700}
+  .viz{background:rgba(6,10,19,.55);border:1px solid var(--line);border-radius:14px;padding:18px;margin:4px 0 18px}
+  .viz .viz-title{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;margin:0 0 14px}
+  .bar-row{display:grid;grid-template-columns:86px 1fr 64px;align-items:center;gap:12px;margin-bottom:12px;font-size:.85rem}
+  .bar-row:last-child{margin-bottom:0}
+  .bar-row .bl{color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:.76rem}
+  .bar-row .bv{text-align:right;font-weight:700;font-family:"JetBrains Mono",monospace;font-size:.82rem}
+  .track{height:12px;border-radius:99px;background:rgba(148,184,255,.12);overflow:hidden}
+  .fill{height:100%;width:0;border-radius:99px;transition:width 1.3s cubic-bezier(.22,1,.36,1) .2s}
+  .fill.before{background:linear-gradient(90deg,#f87171,var(--amber))}
+  .fill.after{background:var(--grad)}
+  .inview .fill{width:var(--w)}
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:.74rem}
+  .flow .node{border:1px solid var(--line-strong);border-radius:10px;padding:8px 11px;color:var(--ink);background:rgba(91,140,255,.08);text-align:center;line-height:1.35}
+  .flow .node small{display:block;color:var(--faint);font-size:.66rem}
+  .flow .arr{color:var(--cyan);font-size:1rem;flex:none}
+  .spike{width:100%;height:92px;display:block}
+  .spike rect{fill:rgba(148,184,255,.35);transform-origin:bottom;transform:scaleY(0);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+  .spike rect.hot{fill:#f87171}
+  .spike rect.cool{fill:var(--cyan)}
+  .inview .spike rect{transform:scaleY(1)}
+  .spike-labels{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--faint);margin-top:8px}
+  .overflow-meter{height:16px;border-radius:99px;background:rgba(148,184,255,.12);overflow:hidden;position:relative}
+  .overflow-meter .fill{background:linear-gradient(90deg,var(--amber),#f87171)}
+  .overflow-scale{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--faint);margin-top:8px}
+  .overflow-scale .danger{color:#f87171;font-weight:700}
+
+  /* AI section */
+  .ai-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:stretch}
+  .ai-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:transform .3s,border-color .3s}
+  .ai-card:hover{transform:translateY(-4px);border-color:var(--line-strong)}
+  .ai-card h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;margin:0 0 12px}
+  .ai-card p{color:var(--muted);margin:0 0 14px;font-size:.99rem}
+  .ai-card p strong{color:var(--ink)}
+  .ai-card p:last-child{margin-bottom:0}
+  .steps{list-style:none;margin:18px 0 0;padding:0;counter-reset:step}
+  .steps li{position:relative;padding:0 0 18px 46px;color:var(--muted);font-size:.96rem}
+  .steps li:last-child{padding-bottom:0}
+  .steps li::before{
+    counter-increment:step;content:counter(step);
+    position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+    display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:.8rem;font-weight:700;
+    color:#04121c;background:var(--grad);
+  }
+  .steps li::after{content:"";position:absolute;left:14px;top:36px;bottom:2px;width:2px;background:linear-gradient(rgba(91,140,255,.5),transparent)}
+  .steps li:last-child::after{display:none}
+  .steps b{color:var(--ink)}
+  .ai-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+  .ai-stat{border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(6,10,19,.45)}
+  .ai-stat .v{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.9rem;line-height:1.1}
+  .ai-stat .l{color:var(--muted);font-size:.86rem;margin-top:5px;line-height:1.45}
+
+  /* experience */
+  .xp{border-top:1px solid var(--line)}
+  .xp-row{
+    display:grid;grid-template-columns:240px 1fr;gap:28px;
+    padding:28px 14px;border-bottom:1px solid var(--line);border-radius:6px;
+    transition:background .25s;
+  }
+  .xp-row:hover{background:rgba(148,184,255,.05)}
+  .xp-row .co{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.22rem}
+  .xp-row .focus{font-family:"JetBrains Mono",monospace;font-size:.76rem;color:var(--cyan);letter-spacing:.06em;margin-top:5px;line-height:1.5}
+  .xp-row p{margin:0;color:var(--muted);font-size:.99rem;max-width:46em}
+  .xp-row p strong{color:var(--ink)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tag{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:rgba(13,21,36,.5)}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .skill-group{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .3s,border-color .3s}
+  .skill-group:hover{transform:translateY(-4px);border-color:var(--line-strong)}
+  .skill-group h3{font-family:"JetBrains Mono",monospace;font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan);margin:0 0 16px;font-weight:700}
+  .skill-group ul{list-style:none;margin:0;padding:0}
+  .skill-group li{padding:7px 0;border-bottom:1px dashed rgba(148,184,255,.12);color:var(--muted);font-size:.96rem;display:flex;justify-content:space-between;gap:14px}
+  .skill-group li:last-child{border-bottom:0}
+  .skill-group li b{color:var(--ink);font-weight:600}
+  .skill-group li .note{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--faint);text-align:right;flex:none;padding-top:3px}
+
+  /* contact */
+  .contact{padding:96px 0 90px;text-align:center}
+  .contact .card{
+    background:var(--panel);border:1px solid var(--line-strong);border-radius:28px;
+    padding:64px 32px;position:relative;overflow:hidden;
+  }
+  .contact .card::before{
+    content:"";position:absolute;inset:-40% -10% auto;height:80%;
+    background:radial-gradient(closest-side,rgba(91,140,255,.28),transparent);
+    pointer-events:none;
+  }
+  .contact h2{font-size:clamp(2.1rem,5vw,3.2rem);position:relative}
+  .contact p{color:var(--muted);max-width:36em;margin:0 auto 32px;position:relative}
+  .contact .hero-actions{justify-content:center;position:relative}
+  footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--faint);font-size:.88rem}
+  .foot{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+  footer a{color:var(--muted);text-decoration:none;padding:6px 0;display:inline-block}
+  footer a:hover{color:var(--cyan)}
+
+  /* reveal on scroll (only hidden when JS is running to reveal it) */
+  .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+  .js .reveal.inview{opacity:1;transform:none}
+  @media print{.js .reveal{opacity:1;transform:none}}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}
+  .reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .panel{transform:none;max-width:520px}
+    .metrics{grid-template-columns:1fr 1fr}
+    .cases,.ai-grid{grid-template-columns:1fr}
+    .skills{grid-template-columns:1fr 1fr}
+    .nav nav{display:none}
+    .nav .cta{margin-left:auto}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .hero{padding:52px 0 40px}
+    section{padding:64px 0 4px}
+    .metrics{grid-template-columns:1fr 1fr;gap:12px}
+    .metric{padding:20px 16px}
+    .skills{grid-template-columns:1fr}
+    .xp-row{grid-template-columns:1fr;gap:8px;padding:24px 6px}
+    .case,.ai-card{padding:24px 20px}
+    .contact .card{padding:46px 22px}
+    .bar-row{grid-template-columns:70px 1fr 56px}
+    .ai-stats{grid-template-columns:1fr 1fr;gap:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+    .js .reveal{opacity:1;transform:none}
+    .ticker-track{animation:none;flex-wrap:wrap;width:auto}
+    .spark .line{stroke-dashoffset:0}
+    .spark .area{opacity:1}
+    .fill{width:var(--w)}
+    .spike rect{transform:scaleY(1)}
+    .panel{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">Diego Oliveira<span class="dot">.</span></a>
+    <nav aria-label="Sections">
+      <a href="#impact">Impact</a>
+      <a href="#cases">Case studies</a>
+      <a href="#ai">AI engineering</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+    </nav>
+    <a class="cta" href="https://www.linkedin.com/in/diego-oliveira-swe" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.31h4.52V23H.24zM8.34 8.31h4.33v2h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.1c0-1.7-.03-3.88-2.37-3.88-2.37 0-2.73 1.85-2.73 3.76V23H8.34z"/></svg>
+      LinkedIn
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <div class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="status"><span class="pulse"></span>Senior Backend Engineer · EU citizen · Valencia, Spain</span>
+        <h1>Diego<br /><span class="grad">Oliveira</span></h1>
+        <p class="role">C# / .NET <span class="sep">·</span> Distributed systems <span class="sep">·</span> Kafka <span class="sep">·</span> Kubernetes</p>
+        <p class="lede">I build backend systems that <strong>stay fast — and stay up — at serious scale</strong>: services handling over a million requests a minute, migrations of hundreds of millions of rows with zero downtime, and the calm, documented kind of reliability teams can build on.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#cases">See the case studies
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
+          </a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/diego-oliveira-swe" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        </div>
+        <div class="hero-meta">
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2dd4ee" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Torrent, Valencia — remote-first</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2dd4ee" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>English C1 · Portuguese native · Spanish learning</span>
+        </div>
+      </div>
+
+      <div class="panel reveal" id="panel" aria-label="Snapshot of a production bonus service I tuned">
+        <div class="panel-head">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="svc">bonus-service · GKE · Redis</span>
+          <span class="live">production</span>
+        </div>
+        <div class="panel-big">
+          <span class="num"><span data-count="1.2" data-decimals="1">0</span>M+</span>
+          <span class="unit">requests / minute,<br />handled comfortably</span>
+        </div>
+        <svg class="spark" viewBox="0 0 320 74" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2dd4ee" stop-opacity=".35"/>
+              <stop offset="1" stop-color="#2dd4ee" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path class="area" d="M0,58 C30,54 48,38 78,40 C108,42 122,26 152,28 C182,30 196,16 226,18 C256,20 272,10 320,8 L320,74 L0,74 Z"/>
+          <path class="line" d="M0,58 C30,54 48,38 78,40 C108,42 122,26 152,28 C182,30 196,16 226,18 C256,20 272,10 320,8"/>
+        </svg>
+        <dl class="panel-rows">
+          <div><dt>p95 latency</dt><dd>~40ms → <span class="good">~25ms</span></dd></div>
+          <div><dt>mean latency</dt><dd>under 30ms</dd></div>
+          <div><dt>scaling</dt><dd>HPA tuned, no over-provisioning</dd></div>
+          <div><dt>launch record</dt><dd>new bonus product, <span class="good">zero incidents</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <span>C#</span><span>.NET 8</span><span>ASP.NET Core</span><span>Kafka</span><span>Kubernetes</span><span>GKE</span><span>Redis</span><span>PostgreSQL</span><span>SQL Server</span><span>Docker</span><span>CI/CD</span><span>Datadog</span><span>Grafana</span><span>Claude Code</span><span>MCP</span><span>Python</span><span>Azure AI</span>
+    </div>
+  </div>
+
+  <!-- ================= IMPACT ================= -->
+  <section id="impact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-tag">Impact in numbers</p>
+        <h2>Scale is not a buzzword here.<br />It is the day job.</h2>
+        <p>Fifteen-plus years of C#/.NET across banking, ERP and high-traffic consumer platforms — with the receipts to show for it.</p>
+      </div>
+      <div class="metrics">
+        <div class="metric reveal">
+          <div class="value"><span data-count="15">15</span><span class="suffix">+</span></div>
+          <div class="label">years building production systems in C#/.NET</div>
+        </div>
+        <div class="metric reveal d1">
+          <div class="value"><span data-count="1.2" data-decimals="1">1.2</span><span class="suffix">M+</span></div>
+          <div class="label">requests per minute on a Redis-backed bonus service I performance-tuned</div>
+        </div>
+        <div class="metric reveal d2">
+          <div class="value"><span data-count="300">300</span><span class="suffix">M+</span></div>
+          <div class="label">rows migrated from SQL Server to PostgreSQL with zero downtime</div>
+        </div>
+        <div class="metric reveal d3">
+          <div class="value"><span class="suffix">−</span><span data-count="15">15</span><span class="suffix">%</span></div>
+          <div class="label">Kubernetes resource cost across 40+ services, no performance regressions</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CASE STUDIES ================= -->
+  <section id="cases">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-tag">Case studies</p>
+        <h2>Problems I have actually solved</h2>
+        <p>Four stories from production: performance under extreme load, a disaster caught in code review, a spike tamed by design, and a microservice built with AI — carefully.</p>
+      </div>
+
+      <div class="cases">
+        <!-- Case 1 -->
+        <article class="case reveal">
+          <p class="where">DraftKings · Bonus platform</p>
+          <h3>1.2M requests a minute, p95 cut by a third</h3>
+          <p>A new high-traffic endpoint in the bonus system had to absorb massive load at low latency. I owned performance validation and Kubernetes tuning for the <strong>C#/.NET 8 service on GKE backed by Redis</strong> — replica counts, CPU-based HPA parameters and async code tweaks — and built a custom load-testing tool (scaling to ~200 replicas, ~20k RPS) to prove it before production did.</p>
+          <div class="viz">
+            <p class="viz-title">p95 latency — before / after</p>
+            <div class="bar-row"><span class="bl">before</span><div class="track"><div class="fill before" style="--w:100%"></div></div><span class="bv">~40ms</span></div>
+            <div class="bar-row"><span class="bl">after</span><div class="track"><div class="fill after" style="--w:62%"></div></div><span class="bv">~25ms</span></div>
+          </div>
+          <p class="result"><b>Result:</b> p95 down ~30% with mean under 30ms at 1.2M+ req/min — and resources saved by not naively over-provisioning.</p>
+        </article>
+
+        <!-- Case 2 -->
+        <article class="case reveal d1">
+          <p class="where">DraftKings · Code review catch</p>
+          <h3>The int32 overflow nobody else saw</h3>
+          <p>Reviewing a change, I noticed a reference ID generated as a <strong>long</strong> upstream was being stored as an <strong>int32</strong> in our database. It was growing by ~10M per week — overflow, and a multi-team production incident, was roughly <strong>two months away</strong>. I coordinated a fast fix across teams: stored procedures updated, application code moved to long, downstream consumers aligned.</p>
+          <div class="viz">
+            <p class="viz-title">Reference ID vs int32 ceiling</p>
+            <div class="overflow-meter"><div class="fill" style="--w:88%"></div></div>
+            <div class="overflow-scale"><span>+10M / week</span><span>caught in review</span><span class="danger">2,147,483,647 💥</span></div>
+          </div>
+          <p class="result"><b>Result:</b> risk eliminated before it ever fired. The best incident is the one that never happens.</p>
+        </article>
+
+        <!-- Case 3 -->
+        <article class="case reveal">
+          <p class="where">DraftKings · Reliability</p>
+          <h3>Smoothing a stampede of expirations</h3>
+          <p>Bonus expirations were all scheduled at the exact same timestamp from templates — so <strong>hundreds of thousands expired in the same instant</strong>, spiking load and paging on-call. From Datadog/Grafana metrics and on-call experience, I helped design a simple fix: add a small random offset to each expiration time, spreading the load across a window.</p>
+          <div class="viz">
+            <p class="viz-title">Expiry load — same instant vs spread out</p>
+            <svg class="spike" viewBox="0 0 300 92" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="6"   y="72" width="16" height="20"/>
+              <rect x="28"  y="66" width="16" height="26"/>
+              <rect x="50"  y="70" width="16" height="22"/>
+              <rect x="72"  y="6"  width="16" height="86" class="hot"/>
+              <rect x="94"  y="68" width="16" height="24"/>
+              <rect x="116" y="72" width="16" height="20"/>
+              <rect x="150" y="52" width="16" height="40" class="cool"/>
+              <rect x="172" y="46" width="16" height="46" class="cool"/>
+              <rect x="194" y="54" width="16" height="38" class="cool"/>
+              <rect x="216" y="44" width="16" height="48" class="cool"/>
+              <rect x="238" y="50" width="16" height="42" class="cool"/>
+              <rect x="260" y="56" width="16" height="36" class="cool"/>
+            </svg>
+            <div class="spike-labels"><span>before: one spike</span><span>after: a gentle hill</span></div>
+          </div>
+          <p class="result"><b>Result:</b> stable behaviour during expiry events and far fewer incident alerts.</p>
+        </article>
+
+        <!-- Case 4 -->
+        <article class="case reveal d1">
+          <p class="where">Ciklum · AI-assisted delivery</p>
+          <h3>A microservice built with AI, reviewed like it matters</h3>
+          <p>Starting from a bare skeleton, I consolidated many CRUDs from a sportsbook system into a single microservice — with <strong>more than 75% of the shipped code written by AI</strong> (Claude Code, with MCP access to Jira and Confluence) and every line reviewed by me. Where the AI produced textbook HTTP semantics, I applied engineering judgment: create returns the object, deleting a missing resource says so, not-found is a proper 404.</p>
+          <div class="viz">
+            <p class="viz-title">The workflow, chunk by chunk</p>
+            <div class="flow">
+              <span class="node">Plan<small>written, approved</small></span><span class="arr">→</span>
+              <span class="node">Chunk<small>small, testable</small></span><span class="arr">→</span>
+              <span class="node">Review<small>every commit</small></span><span class="arr">→</span>
+              <span class="node">Green<small>build + tests</small></span><span class="arr">→</span>
+              <span class="node">Next<small>repeat</small></span>
+            </div>
+          </div>
+          <p class="result"><b>Result:</b> a working consolidated service, delivered fast — without surrendering judgment to the model.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AI ================= -->
+  <section id="ai">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-tag">AI engineering</p>
+        <h2>Not just using AI tools.<br />Evaluating them, too.</h2>
+        <p>AI is part of how I ship — and part of what I am deliberately building toward next.</p>
+      </div>
+      <div class="ai-grid">
+        <div class="ai-card reveal">
+          <h3>How I work with AI</h3>
+          <p>At <strong>Micro1</strong> I evaluate AI-generated code professionally — judging correctness, quality and fitness the way a senior reviewer would. In delivery work, AI writes a large share of first drafts; I own the plan, the review and the result.</p>
+          <ol class="steps">
+            <li><b>Plan first.</b> A written plan, split into small chunks, reviewed and approved before any code changes.</li>
+            <li><b>Context via MCP.</b> Tickets and docs wired directly into the agent, so it works from the real requirements.</li>
+            <li><b>Review every commit</b> — not just the final PR — with tests in each chunk and a green build before moving on.</li>
+            <li><b>Judgment on top.</b> Correcting textbook answers into practical contracts consumers actually want.</li>
+          </ol>
+        </div>
+        <div class="ai-card reveal d1">
+          <h3>Where it is heading</h3>
+          <p>Designing <strong>LLM, RAG and agentic systems</strong> is the direction I am upskilling toward: developing Python and AI skills through portfolio projects, and studying for the <strong>Microsoft Azure AI-901</strong> certification (AZ-900 already in hand).</p>
+          <div class="ai-stats">
+            <div class="ai-stat"><div class="v">&gt;75%</div><div class="l">of a shipped Ciklum microservice written by AI, reviewed by me</div></div>
+            <div class="ai-stat"><div class="v">~70%</div><div class="l">of new code &amp; tests AI-assisted in daily DraftKings work</div></div>
+            <div class="ai-stat"><div class="v">AZ-900</div><div class="l">Microsoft Azure Fundamentals, certified</div></div>
+            <div class="ai-stat"><div class="v">AI-901</div><div class="l">Azure AI certification, currently studying</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-tag">Experience</p>
+        <h2>Where the stories happened</h2>
+        <p>From online banking for millions of users to bonus platforms at a million requests a minute.</p>
+      </div>
+      <div class="xp">
+        <div class="xp-row reveal">
+          <div><div class="co">Ciklum</div><div class="focus">AI-ASSISTED DELIVERY</div></div>
+          <div>
+            <p>Built a consolidated CRUD microservice for a sportsbook system almost from scratch with AI agents — <strong>&gt;75% AI-written code</strong>, plan-first and reviewed commit by commit, with API contracts refined for real consumers.</p>
+            <div class="tags"><span class="tag">C#/.NET</span><span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">Microservices</span></div>
+          </div>
+        </div>
+        <div class="xp-row reveal">
+          <div><div class="co">Micro1</div><div class="focus">AI CODE EVALUATION</div></div>
+          <div>
+            <p>Professional evaluation of <strong>AI-generated code</strong> — assessing correctness and quality with a senior engineer's eye, the same judgment I apply to AI output in my own delivery work.</p>
+            <div class="tags"><span class="tag">Code review</span><span class="tag">LLM evaluation</span><span class="tag">Quality</span></div>
+          </div>
+        </div>
+        <div class="xp-row reveal">
+          <div><div class="co">DraftKings</div><div class="focus">HIGH-SCALE BONUS SYSTEMS</div></div>
+          <div>
+            <p>Performance and reliability for a bonus platform at <strong>1.2M+ req/min</strong>: Kubernetes/HPA tuning, a custom load-testing tool, Postgres connection-exhaustion root-caused and fixed, <strong>−15% cluster cost across 40+ services</strong>, a new bonus product launched on a hard deadline with <strong>zero incidents</strong>, and observability migrated from Grafana to Datadog.</p>
+            <div class="tags"><span class="tag">.NET 8</span><span class="tag">GKE</span><span class="tag">Redis</span><span class="tag">PostgreSQL</span><span class="tag">Kafka</span><span class="tag">Datadog</span></div>
+          </div>
+        </div>
+        <div class="xp-row reveal">
+          <div><div class="co">Stratum</div><div class="focus">ERP INTEGRATION &amp; MOBILE</div></div>
+          <div>
+            <p>Designed a Windows integration service automating data exchange between an ERP and <strong>dozens of third-party systems</strong> (GPS, revenue, haulage, accounting, cloud storage), plus a mobile app ecosystem — Xamarin/XAML/MVVM with C# REST APIs — tightly integrated with the ERP.</p>
+            <div class="tags"><span class="tag">C#</span><span class="tag">REST APIs</span><span class="tag">Windows Services</span><span class="tag">Xamarin</span></div>
+          </div>
+        </div>
+        <div class="xp-row reveal">
+          <div><div class="co">Banrisul</div><div class="focus">ONLINE BANKING</div></div>
+          <div>
+            <p>Full-stack financial applications for <strong>millions of users</strong>: led migrations from VB-ASP to C# ASP.NET with modern JavaScript, built Selenium UI test suites for home/office banking, and supported production deployments and troubleshooting.</p>
+            <div class="tags"><span class="tag">ASP.NET</span><span class="tag">SQL Server</span><span class="tag">Oracle</span><span class="tag">Selenium</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-tag">Skills</p>
+        <h2>The toolbox</h2>
+      </div>
+      <div class="skills">
+        <div class="skill-group reveal">
+          <h3>Core engineering</h3>
+          <ul>
+            <li><b>C# / .NET 8</b><span class="note">15+ years</span></li>
+            <li><b>ASP.NET Core</b><span class="note">REST APIs</span></li>
+            <li><b>Distributed systems</b><span class="note">design &amp; tuning</span></li>
+            <li><b>Microservices</b><span class="note">event-driven</span></li>
+            <li><b>Load testing</b><span class="note">custom tooling</span></li>
+          </ul>
+        </div>
+        <div class="skill-group reveal d1">
+          <h3>Data &amp; messaging</h3>
+          <ul>
+            <li><b>Kafka</b><span class="note">streaming</span></li>
+            <li><b>Redis</b><span class="note">1.2M req/min</span></li>
+            <li><b>PostgreSQL</b><span class="note">pool tuning</span></li>
+            <li><b>SQL Server</b><span class="note">300M+ row migration</span></li>
+            <li><b>Oracle</b><span class="note">reporting</span></li>
+          </ul>
+        </div>
+        <div class="skill-group reveal d2">
+          <h3>Cloud &amp; platform</h3>
+          <ul>
+            <li><b>Kubernetes / GKE</b><span class="note">HPA, right-sizing</span></li>
+            <li><b>Google Cloud</b><span class="note">strongest cloud</span></li>
+            <li><b>Docker</b><span class="note">CI/CD</span></li>
+            <li><b>Datadog · Grafana</b><span class="note">observability</span></li>
+            <li><b>Azure</b><span class="note">AZ-900 · AI-901 next</span></li>
+          </ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>AI engineering</h3>
+          <ul>
+            <li><b>Claude Code</b><span class="note">daily driver</span></li>
+            <li><b>Cursor · Copilot</b><span class="note">assisted coding</span></li>
+            <li><b>MCP</b><span class="note">Jira · Confluence</span></li>
+            <li><b>AI code evaluation</b><span class="note">Micro1</span></li>
+            <li><b>Python</b><span class="note">growing</span></li>
+          </ul>
+        </div>
+        <div class="skill-group reveal d1">
+          <h3>Reliability habits</h3>
+          <ul>
+            <li><b>Incident investigation</b><span class="note">root-cause first</span></li>
+            <li><b>Runbooks &amp; docs</b><span class="note">Confluence</span></li>
+            <li><b>Code review</b><span class="note">caught the overflow</span></li>
+            <li><b>Cost optimisation</b><span class="note">−15% / 40+ services</span></li>
+            <li><b>On-call</b><span class="note">calm under load</span></li>
+          </ul>
+        </div>
+        <div class="skill-group reveal d2">
+          <h3>Languages</h3>
+          <ul>
+            <li><b>Portuguese</b><span class="note">native</span></li>
+            <li><b>English</b><span class="note">C1 · 10 yrs in Ireland</span></li>
+            <li><b>Spanish</b><span class="note">basic · learning</span></li>
+            <li><b>Based in</b><span class="note">Torrent, Valencia</span></li>
+            <li><b>Work rights</b><span class="note">Irish / EU citizen</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <div class="contact">
+    <div class="wrap">
+      <div class="card reveal">
+        <p class="sec-tag">Contact</p>
+        <h2>Let's build something<br />that scales.</h2>
+        <p>Senior backend roles, distributed-systems problems, AI-assisted delivery — if it needs to be fast, reliable and honestly engineered, I would love to hear about it.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="https://www.linkedin.com/in/diego-oliveira-swe" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.31h4.52V23H.24zM8.34 8.31h4.33v2h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.1c0-1.7-.03-3.88-2.37-3.88-2.37 0-2.73 1.85-2.73 3.76V23H8.34z"/></svg>
+            Connect on LinkedIn
+          </a>
+          <a class="btn ghost" href="#cases">Revisit the case studies</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Diego Oliveira — Torrent, Valencia, Spain</span>
+    <span><a href="https://www.linkedin.com/in/diego-oliveira-swe" target="_blank" rel="noopener">linkedin.com/in/diego-oliveira-swe</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* duplicate ticker content for a seamless loop */
+  var track = document.getElementById("tickerTrack");
+  track.innerHTML += track.innerHTML;
+
+  /* ---------- animated counters ---------- */
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    if (reduced){ el.textContent = target.toFixed(decimals); return; }
+    var dur = 1600, start = null;
+    function frame(t){
+      if (!start) start = t;
+      var p = Math.min((t - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(decimals);
+      if (p < 1) requestAnimationFrame(frame);
+      else el.textContent = target.toFixed(decimals);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  function revealEl(el){
+    el.classList.add("inview");
+    el.querySelectorAll("[data-count]").forEach(function(c){
+      if (!c.dataset.done){ c.dataset.done = "1"; animateCount(c); }
+    });
+  }
+  var revealTargets = document.querySelectorAll(".reveal, .metric, .case, .panel");
+  if ("IntersectionObserver" in window && !reduced){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        revealEl(e.target);
+        io.unobserve(e.target);
+      });
+    }, {threshold: 0.08, rootMargin: "0px 0px -30px 0px"});
+    revealTargets.forEach(function(el){ io.observe(el); });
+  } else {
+    revealTargets.forEach(revealEl);
+  }
+
+  /* counters that live outside a .reveal (hero panel) */
+  var heroCount = document.querySelector(".panel [data-count]");
+  if (heroCount && !heroCount.dataset.done){
+    heroCount.dataset.done = "1";
+    setTimeout(function(){ animateCount(heroCount); }, 350);
+  }
+
+  /* ---------- hero cursor glow ---------- */
+  var hero = document.getElementById("hero");
+  if (!reduced && window.matchMedia("(pointer: fine)").matches){
+    hero.addEventListener("pointermove", function(ev){
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", ((ev.clientX - r.left) / r.width * 100) + "%");
+      hero.style.setProperty("--my", ((ev.clientY - r.top) / r.height * 100) + "%");
+    });
+  }
+
+  /* ---------- particle network backdrop ---------- */
+  var canvas = document.getElementById("net");
+  var ctx = canvas.getContext("2d");
+  var W, H, nodes = [], raf = null;
+  var LINK = 130;
+
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = Math.min(90, Math.floor(W * H / 22000));
+    nodes = [];
+    for (var i = 0; i < count; i++){
+      nodes.push({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - .5) * .32, vy: (Math.random() - .5) * .32,
+        r: Math.random() * 1.7 + .7,
+        hue: Math.random() < .25 ? "167,139,250" : "91,180,255"
+      });
+    }
+  }
+  function step(){
+    ctx.clearRect(0, 0, W, H);
+    var i, j, a, b, dx, dy, d;
+    for (i = 0; i < nodes.length; i++){
+      a = nodes[i];
+      a.x += a.vx; a.y += a.vy;
+      if (a.x < -20) a.x = W + 20; if (a.x > W + 20) a.x = -20;
+      if (a.y < -20) a.y = H + 20; if (a.y > H + 20) a.y = -20;
+    }
+    for (i = 0; i < nodes.length; i++){
+      for (j = i + 1; j < nodes.length; j++){
+        a = nodes[i]; b = nodes[j];
+        dx = a.x - b.x; dy = a.y - b.y;
+        d = dx * dx + dy * dy;
+        if (d < LINK * LINK){
+          ctx.strokeStyle = "rgba(91,140,255," + (0.16 * (1 - Math.sqrt(d) / LINK)) + ")";
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+    }
+    for (i = 0; i < nodes.length; i++){
+      a = nodes[i];
+      ctx.fillStyle = "rgba(" + a.hue + ",.75)";
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+    }
+    raf = requestAnimationFrame(step);
+  }
+  resize();
+  if (reduced){
+    step(); cancelAnimationFrame(raf); raf = null; /* one static frame */
+  } else {
+    step();
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden){ cancelAnimationFrame(raf); raf = null; }
+      else if (!raf){ step(); }
+    });
+  }
+  var resizeTimer;
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      resize();
+      if (reduced){ step(); cancelAnimationFrame(raf); raf = null; }
+    }, 180);
+  });
+})();
+</script>
+</body>
+</html>
